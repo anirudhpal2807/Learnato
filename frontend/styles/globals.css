@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom utilities */
+.card { @apply bg-white rounded-lg shadow-sm border border-gray-200; }
+.btn { @apply inline-flex items-center justify-center rounded-md px-3 py-2 text-sm font-semibold; }
+.btn-primary { @apply btn bg-indigo-600 text-white hover:bg-indigo-700; }
+.btn-ghost { @apply btn bg-transparent text-gray-700 hover:bg-gray-100; }
+
+
