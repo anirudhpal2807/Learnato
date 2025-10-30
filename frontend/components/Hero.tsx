@@ -20,11 +20,7 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
             Build a real-time discussion forum where learners and instructors connect, share ideas, and grow together — powered by Node.js, React, and Tailwind CSS.
           </p>
           <div className="mt-10 flex items-center justify-center gap-4">
-            <button onClick={() => {
-              const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null
-              if (token) onGetStarted()
-              else router.push('/signup')
-            }} className="btn-primary">
+            <button onClick={() => onGetStarted()} className="btn-primary">
               Get started
             </button>
             <a href="#forum" className="btn-ghost text-white/90 border border-white/20">Learn more →</a>
