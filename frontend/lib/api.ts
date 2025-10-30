@@ -6,14 +6,13 @@ function getToken() {
 }
 
 async function request(path: string, init?: RequestInit) {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: getToken() ? `Bearer ${getToken()}` : undefined,
-      ...(init && init.headers)
-    }
-  })
+  const token = getToken()
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+    ...(init && (init.headers as Record<string, string>)),
+    ...(token ? { Authorization: `Bearer ${token}` } : {})
+  }
+  const res = await fetch(`${BASE_URL}${path}`, { ...init, headers })
   if (!res.ok) throw new Error(await res.text())
   return res.json()
 }
