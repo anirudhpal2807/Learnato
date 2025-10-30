@@ -26,7 +26,7 @@ export default function HomePage() {
   const router = useRouter()
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<'latest' | 'votes'>('latest')
-  const { data, mutate } = useSWR(['posts', sort, query], () => api.getPosts({ sort, q: query }))
+  const { data, mutate } = useSWR<any[]>(['posts', sort, query], () => api.getPosts({ sort, q: query }))
 
   useEffect(() => {
     const onCreated = () => mutate()
@@ -42,7 +42,7 @@ export default function HomePage() {
     }
   }, [mutate])
 
-  const items = useMemo<Post[]>(() => data?.items ?? [], [data])
+  const items = useMemo<Post[]>(() => (Array.isArray(data) ? data : []), [data])
 
   return (
     <div className="space-y-6">

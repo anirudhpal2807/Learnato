@@ -23,7 +23,7 @@ type Post = {
 export default function ForumPage() {
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<'latest' | 'votes'>('latest')
-  const { data, mutate } = useSWR(['posts', sort, query], () => api.getPosts({ sort, q: query }))
+  const { data, mutate } = useSWR<any[]>(['posts', sort, query], () => api.getPosts({ sort, q: query }))
 
   useEffect(() => {
     const onCreated = () => mutate()
@@ -39,7 +39,7 @@ export default function ForumPage() {
     }
   }, [mutate])
 
-  const items = useMemo<Post[]>(() => data?.items ?? [], [data])
+  const items = useMemo<Post[]>(() => (Array.isArray(data) ? data : []), [data])
 
   return (
     <section className="min-h-screen w-full bg-gradient-to-b from-slate-900 to-slate-800 text-white">
